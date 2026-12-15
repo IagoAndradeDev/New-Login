@@ -1,0 +1,33 @@
+{
+  "name": "backend-login",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "npm@10.9.3",
+  "type": "module",
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "node --env-file=.env --watch src/index.js",
+    "start": "node --env-file=.env src/index.js",
+    "contract:emit": "prisma contract emit",
+    "db:init": "prisma db init",
+    "db:sign": "prisma db sign",
+    "db:update": "prisma db update",
+    "db:verify": "prisma db verify"
+  },
+  "dependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@prisma/orm-mongo": "8.0.0-rc.20",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.3",
+    "express": "^5.3.0",
+    "mongodb": "^7.7.0"
+  },
+  "devDependencies": {
+    "prisma": "8.0.0-rc.28"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

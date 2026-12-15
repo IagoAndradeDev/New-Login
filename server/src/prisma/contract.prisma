@@ -1,0 +1,12 @@
+// use prisma-8
+model User {
+  id        ObjectId @id @map("_id")
+  nome      String   @unique
+  email     String   @unique
+  senha  String
+
+  createdAt Date     @onCreate(now())
+  updatedAt Date     @onCreate(now()) @onUpdate(now())
+
+  @@map("users")
+}
