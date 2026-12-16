@@ -2,11 +2,13 @@ import { Button } from "../../components/Button"
 import { Input } from "../../components/input"
 import api from "../../services/api"
 
+
 function Cadastro() {
   async function salvarDados() {
     const inputUsuario = document.querySelector("#Usuario").value
     const inputEmail = document.querySelector("#Email").value
     const inputSenha = document.querySelector("#Senha").value
+
 
     if (inputUsuario === "" || inputEmail === "" || inputSenha === "") {
       return alert("Não foi possivel finalizar seu cadastro!")

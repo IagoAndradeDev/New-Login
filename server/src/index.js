@@ -1,6 +1,7 @@
 import cors from "cors"
 import express from "express"
 import { db } from "./prisma/db.js"
+import bcrypt from "bcrypt"
 
 const DATA = db.orm.users 
 const app = express()
@@ -22,8 +23,10 @@ app.get("/users", async (req, res) => {
     if (user.length === 0) {
     return res.status(404).json({ message: 'Usuário não encontrado.' })
     }
+  
+    const senhaCorreta = await bcrypt.compare(senha, user[0].senha)
 
-    if (user[0].senha !== senha) {
+    if (!senhaCorreta) {
       return res.status(401).json({ message: 'Senha incorreta.' })
     }
 
@@ -39,11 +42,16 @@ app.get("/users", async (req, res) => {
 app.post("/users", async (req, res) => {
   try {
     const { nome, email, senha } = req.body
+
+    const senhaCriptocrafada = await bcrypt.hash(senha, 10)
+
     const user = await DATA.create({
       nome: nome,
       email: email,
-      senha: senha
+      senha: senhaCriptocrafada
     })
+
+    
 
     return res.status(201).json({ message: "Você cadastrou um novo usuario!", resultado: user })
   } catch (error) {
