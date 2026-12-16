@@ -2,7 +2,7 @@ import cors from "cors"
 import express from "express"
 import { db } from "./prisma/db.js"
 
-const DATA = db.orm.users // Substitua "User" pelo nome do modelo que você deseja consultar
+const DATA = db.orm.users 
 const app = express()
 
 app.use(cors())
@@ -14,10 +14,27 @@ app.listen(port, () => {
   console.log(`Servidor iniciado! http://localhost:${port}`)
 })
 
-app.get("/login", (req, res) => {
-  console.log("TESTE")
-  res.status(200).json({ message: "Dados consultados com sucesso!", resultado: "TESTE" })
+app.get("/users", async (req, res) => {
+  try {
+    const { nome, senha } = req.query
+    const user = await DATA.where({nome: nome}).all()
+  
+    if (user.length === 0) {
+    return res.status(404).json({ message: 'Usuário não encontrado.' })
+    }
+
+    if (user[0].senha !== senha) {
+      return res.status(401).json({ message: 'Senha incorreta.' })
+    }
+
+    return res.status(201).json({ message: "Login realizado com sucesso!", resultado: user })
+  } catch (error) {
+
+
+    res.status(500).json({ message: "Erro interno no servidor!" })
+  }
 })
+
 
 app.post("/users", async (req, res) => {
   try {
