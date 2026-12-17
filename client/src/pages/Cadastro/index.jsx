@@ -16,7 +16,7 @@ function Cadastro() {
     const inputSenha = document.querySelector("#Senha")
 
     if (inputUsuario.value === "" || inputEmail.value === "" || inputSenha.value === "") {
-      return alert("Não foi possivel finalizar seu cadastro!")
+      return alert("Você ainda não terminou de preencher os dados necessarios.")
     }
 
     try {
@@ -69,7 +69,11 @@ function Cadastro() {
             required
             maxLength="20"
           ></Input>
-          <Button type="button" onClick={salvarDados}>
+          <Button
+            type="button"
+            disabled={usuarioTema !== "Disponivel" || emailTema !== "Disponivel"}
+            onClick={salvarDados}
+          >
             Confirmar
           </Button>
         </div>

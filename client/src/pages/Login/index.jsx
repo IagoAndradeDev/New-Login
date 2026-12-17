@@ -8,7 +8,7 @@ import { getDisponivel } from "../../utils/getDisponivel"
 function Login() {
   const [loginTema, setLoginTema] = useState()
   const location = useLocation()
-  const usuario = location.state?.usuario || ""
+  const [usuario, setUsuario] = useState(location.state?.usuario || "")
 
   async function acessarUsuario() {
     const inputUsuario = document.querySelector("#Usuario").value
@@ -42,6 +42,7 @@ function Login() {
             type="text"
             id="Usuario"
             value={usuario}
+            onChange={(e) => setUsuario(e.target.value)}
             onBlur={(event) => getDisponivel(event.target.value, "nome", setLoginTema)}
             tema={
               loginTema === "Disponivel"
