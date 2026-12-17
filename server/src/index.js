@@ -49,8 +49,18 @@ app.get("/nomes", async (req, res) => {
     }
 
     const user = await DATA.where({ [type]: item }).all()
-
     const disponivel = user.length === 0
+
+    if (type === "email") {
+      const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item)
+
+      if (!emailValido) {
+        return res.status(200).json({
+          message: "Esse e-mail é inválido.",
+          nomeDisponivel: "Não Disponivel"
+        })
+      }
+    }
 
     return res.status(200).json({
       message: disponivel ? "Disponivel." : "Esse dado está em uso.",
