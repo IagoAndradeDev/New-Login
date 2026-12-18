@@ -3,10 +3,8 @@ import { useLocation } from "react-router"
 import { Button } from "../../components/Button"
 import { Input } from "../../components/Input"
 import api from "../../services/api"
-import { getDisponivel } from "../../utils/getDisponivel"
 
 function Login() {
-  const [loginTema, setLoginTema] = useState()
   const location = useLocation()
   const [usuario, setUsuario] = useState(location.state?.usuario || "")
 
@@ -14,18 +12,16 @@ function Login() {
     const inputUsuario = document.querySelector("#Usuario").value
     const inputSenha = document.querySelector("#Senha").value
 
-    if (inputUsuario === "" || inputSenha === "") {
-      return alert("Não foi possivel finalizar seu login!")
+    if (!inputUsuario.trim() || !inputSenha.trim()) {
+      return alert("Você ainda não terminou de preencher os dados necessarios.")
     }
 
     try {
       const {
         data: { message }
-      } = await api.get("/users", {
-        params: {
-          nome: inputUsuario,
-          senha: inputSenha
-        }
+      } = await api.post("/login", {
+        nome: inputUsuario,
+        senha: inputSenha
       })
       alert(message)
     } catch (error) {
@@ -43,14 +39,6 @@ function Login() {
             id="Usuario"
             value={usuario}
             onChange={(e) => setUsuario(e.target.value)}
-            onBlur={(event) => getDisponivel(event.target.value, "nome", setLoginTema)}
-            tema={
-              loginTema === "Disponivel"
-                ? "Não Disponivel"
-                : loginTema === "Não Disponivel"
-                  ? "Disponivel"
-                  : ""
-            }
             placeholder="Usuario"
             model="Usuario"
             required
@@ -63,8 +51,8 @@ function Login() {
             required
             maxLength="20"
           ></Input>
-          <Button type="button" onClick={acessarUsuario}>
-            Entrar
+          <Button type="submit" onClick={acessarUsuario}>
+            Confirmar
           </Button>
         </div>
       </div>

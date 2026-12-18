@@ -6,31 +6,32 @@ import api from "../../services/api"
 import { getDisponivel } from "../../utils/getDisponivel"
 
 function Cadastro() {
-  const [usuarioTema, setUsuarioTema] = useState()
-  const [emailTema, setEmailTema] = useState()
+  const [usuarioTema, setUsuarioTema] = useState({ status: "", text: "" })
+  const [emailTema, setEmailTema] = useState({ status: "", text: "" })
+  const [senhaTema, setSenhaTema] = useState({ status: "", text: "" })
   const navigate = useNavigate()
 
   async function salvarDados() {
-    const inputUsuario = document.querySelector("#Usuario")
-    const inputEmail = document.querySelector("#Email")
-    const inputSenha = document.querySelector("#Senha")
+    const inputUsuario = document.querySelector("#Usuario").value
+    const inputEmail = document.querySelector("#Email").value
+    const inputSenha = document.querySelector("#Senha").value
 
-    if (inputUsuario.value === "" || inputEmail.value === "" || inputSenha.value === "") {
+    if (!inputUsuario.trim() || !inputEmail.trim() || !inputSenha.trim()) {
       return alert("Você ainda não terminou de preencher os dados necessarios.")
     }
 
     try {
       const {
         data: { message }
-      } = await api.post("/users", {
-        nome: inputUsuario.value,
-        email: inputEmail.value,
-        senha: inputSenha.value
+      } = await api.post("/cadastro", {
+        nome: inputUsuario,
+        email: inputEmail,
+        senha: inputSenha
       })
       alert(message)
       navigate("/login", {
         state: {
-          usuario: inputUsuario.value
+          usuario: inputUsuario
         }
       })
     } catch (error) {
@@ -47,7 +48,7 @@ function Cadastro() {
             type="text"
             id="Usuario"
             onBlur={(event) => getDisponivel(event.target.value, "nome", setUsuarioTema)}
-            tema={usuarioTema}
+            tema={usuarioTema.status}
             placeholder="Usuario"
             model="Usuario"
             required
@@ -56,7 +57,7 @@ function Cadastro() {
             type="email"
             id="Email"
             onBlur={(event) => getDisponivel(event.target.value, "email", setEmailTema)}
-            tema={emailTema}
+            tema={emailTema.status}
             placeholder="Email"
             model="Email"
             required
@@ -64,17 +65,26 @@ function Cadastro() {
           <Input
             type="password"
             id="Senha"
+            onBlur={(event) => getDisponivel(event.target.value, "senha", setSenhaTema)}
+            tema={senhaTema.status}
             placeholder="Senha"
             model="Senha"
             required
             maxLength="20"
           ></Input>
+          <h2 className="text-[12px] whitespace-pre-line">
+            {senhaTema.text || usuarioTema.text || emailTema.text}
+          </h2>
           <Button
-            type="button"
-            disabled={usuarioTema !== "Disponivel" || emailTema !== "Disponivel"}
+            type="submit"
+            disabled={
+              usuarioTema.status !== "Disponivel" ||
+              emailTema.status !== "Disponivel" ||
+              senhaTema.status !== "Disponivel"
+            }
             onClick={salvarDados}
           >
-            Confirmar
+            Cadastrar
           </Button>
         </div>
       </div>
