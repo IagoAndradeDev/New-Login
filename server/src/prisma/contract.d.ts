@@ -22,9 +22,9 @@ import type {
 } from '@prisma/orm-mongo/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'8ab76c39b533389cb46a6233dcf5fafbd270a65c3fc0fb1060588db897041417'>;
+  StorageHashBase<'3067e90ec86e0776d9fa51ea1747822c8e2e3642b0fe384f3571bca3b071822d'>;
 export type ExecutionHash =
-  ExecutionHashBase<'de2b27ed1b7b8cacec9b3446e8352ac560fc4b0d341145ab057e6425733d14ca'>;
+  ExecutionHashBase<'2d730a3f72f1ce7782b64c003d41076b56df4abdd2e25d977406eb2eff94a0c8'>;
 export type ProfileHash =
   ProfileHashBase<'251b3ce23f6c9f561892e7c1af9d2cc941a13d64ba1aa7226b90036b09568cc3'>;
 
@@ -49,6 +49,21 @@ export type FieldInputTypes = FieldTypesFromDomain<
 >;
 
 export namespace Models {
+  export type unbound_PasswordReset = {
+    codigo: FieldOutputTypes['__unbound__']['PasswordReset']['codigo'];
+    createdAt: FieldOutputTypes['__unbound__']['PasswordReset']['createdAt'];
+    email: FieldOutputTypes['__unbound__']['PasswordReset']['email'];
+    expiresAt: FieldOutputTypes['__unbound__']['PasswordReset']['expiresAt'];
+    id: FieldOutputTypes['__unbound__']['PasswordReset']['id'];
+    readonly [RelationKeys]?: never;
+  };
+  export type unbound_ResetAuthorization = {
+    email: FieldOutputTypes['__unbound__']['ResetAuthorization']['email'];
+    expiresAt: FieldOutputTypes['__unbound__']['ResetAuthorization']['expiresAt'];
+    id: FieldOutputTypes['__unbound__']['ResetAuthorization']['id'];
+    keyHash: FieldOutputTypes['__unbound__']['ResetAuthorization']['keyHash'];
+    readonly [RelationKeys]?: never;
+  };
   export type unbound_User = {
     createdAt: FieldOutputTypes['__unbound__']['User']['createdAt'];
     email: FieldOutputTypes['__unbound__']['User']['email'];
@@ -62,6 +77,8 @@ export namespace Models {
 
 export declare const models: {
   __unbound__: {
+    PasswordReset: Models.unbound_PasswordReset;
+    ResetAuthorization: Models.unbound_ResetAuthorization;
     User: Models.unbound_User;
   };
 };
@@ -76,6 +93,57 @@ type ContractBase = Omit<
         readonly kind: 'mongo-database';
         readonly entries: {
           readonly collection: {
+            readonly password_reset: {
+              readonly indexes: readonly [
+                {
+                  readonly keys: readonly [{ readonly direction: 1; readonly field: 'email' }];
+                  readonly kind: 'mongo-index';
+                },
+              ];
+              readonly kind: 'mongo-collection';
+              readonly validator: {
+                readonly jsonSchema: {
+                  readonly additionalProperties: false;
+                  readonly bsonType: 'object';
+                  readonly properties: {
+                    readonly _id: { readonly bsonType: 'objectId' };
+                    readonly codigo: { readonly bsonType: 'string' };
+                    readonly createdAt: { readonly bsonType: 'date' };
+                    readonly email: { readonly bsonType: 'string' };
+                    readonly expiresAt: { readonly bsonType: 'date' };
+                  };
+                  readonly required: readonly ['_id', 'codigo', 'createdAt', 'email', 'expiresAt'];
+                };
+                readonly kind: 'mongo-validator';
+                readonly validationAction: 'error';
+                readonly validationLevel: 'strict';
+              };
+            };
+            readonly reset_authorization: {
+              readonly indexes: readonly [
+                {
+                  readonly keys: readonly [{ readonly direction: 1; readonly field: 'email' }];
+                  readonly kind: 'mongo-index';
+                },
+              ];
+              readonly kind: 'mongo-collection';
+              readonly validator: {
+                readonly jsonSchema: {
+                  readonly additionalProperties: false;
+                  readonly bsonType: 'object';
+                  readonly properties: {
+                    readonly _id: { readonly bsonType: 'objectId' };
+                    readonly email: { readonly bsonType: 'string' };
+                    readonly expiresAt: { readonly bsonType: 'date' };
+                    readonly keyHash: { readonly bsonType: 'string' };
+                  };
+                  readonly required: readonly ['_id', 'email', 'expiresAt', 'keyHash'];
+                };
+                readonly kind: 'mongo-validator';
+                readonly validationAction: 'error';
+                readonly validationLevel: 'strict';
+              };
+            };
             readonly users: {
               readonly indexes: readonly [
                 {
@@ -127,12 +195,85 @@ type ContractBase = Omit<
   readonly target: 'mongo';
   readonly targetFamily: 'mongo';
   readonly roots: {
+    readonly password_reset: {
+      readonly namespace: '__unbound__' & NamespaceId;
+      readonly model: 'PasswordReset';
+    };
+    readonly reset_authorization: {
+      readonly namespace: '__unbound__' & NamespaceId;
+      readonly model: 'ResetAuthorization';
+    };
     readonly users: { readonly namespace: '__unbound__' & NamespaceId; readonly model: 'User' };
   };
   readonly domain: {
     readonly namespaces: {
       readonly __unbound__: {
         readonly models: {
+          readonly PasswordReset: {
+            readonly fields: {
+              readonly codigo: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+              readonly email: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly expiresAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly collection: 'password_reset';
+              readonly fields: {
+                readonly codigo: { readonly field: 'codigo' };
+                readonly createdAt: { readonly field: 'createdAt' };
+                readonly email: { readonly field: 'email' };
+                readonly expiresAt: { readonly field: 'expiresAt' };
+                readonly id: { readonly field: '_id' };
+              };
+            };
+          };
+          readonly ResetAuthorization: {
+            readonly fields: {
+              readonly email: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly expiresAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly keyHash: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly collection: 'reset_authorization';
+              readonly fields: {
+                readonly email: { readonly field: 'email' };
+                readonly expiresAt: { readonly field: 'expiresAt' };
+                readonly id: { readonly field: '_id' };
+                readonly keyHash: { readonly field: 'keyHash' };
+              };
+            };
+          };
           readonly User: {
             readonly fields: {
               readonly createdAt: {
@@ -183,6 +324,14 @@ type ContractBase = Omit<
     readonly executionHash: ExecutionHash;
     readonly mutations: {
       readonly defaults: readonly [
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'password_reset';
+            readonly field: 'createdAt';
+            readonly namespace: '__unbound__';
+          };
+        },
         {
           readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly ref: {

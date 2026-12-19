@@ -3,10 +3,32 @@ model User {
   id        ObjectId @id @map("_id")
   nome      String   @unique
   email     String   @unique
-  senha  String
+  senha     String
 
   createdAt Date     @onCreate(now())
   updatedAt Date     @onCreate(now()) @onUpdate(now())
 
   @@map("users")
+}
+
+model PasswordReset {
+  id        ObjectId @id @map("_id")
+  email     String
+  codigo    String
+  expiresAt Date
+
+  createdAt Date     @onCreate(now())
+
+  @@index([email])
+  @@map("password_reset")
+}
+
+model ResetAuthorization {
+  id        ObjectId @id @map("_id")
+  email     String
+  keyHash   String
+  expiresAt Date
+
+  @@index([email])
+  @@map("reset_authorization")
 }

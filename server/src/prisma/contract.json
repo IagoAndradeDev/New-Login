@@ -4,6 +4,14 @@
   "target": "mongo",
   "profileHash": "251b3ce23f6c9f561892e7c1af9d2cc941a13d64ba1aa7226b90036b09568cc3",
   "roots": {
+    "password_reset": {
+      "model": "PasswordReset",
+      "namespace": "__unbound__"
+    },
+    "reset_authorization": {
+      "model": "ResetAuthorization",
+      "namespace": "__unbound__"
+    },
     "users": {
       "model": "User",
       "namespace": "__unbound__"
@@ -13,6 +21,116 @@
     "namespaces": {
       "__unbound__": {
         "models": {
+          "PasswordReset": {
+            "fields": {
+              "codigo": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/date@1",
+                  "kind": "scalar"
+                }
+              },
+              "email": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "expiresAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/date@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/objectId@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "collection": "password_reset",
+              "fields": {
+                "codigo": {
+                  "field": "codigo"
+                },
+                "createdAt": {
+                  "field": "createdAt"
+                },
+                "email": {
+                  "field": "email"
+                },
+                "expiresAt": {
+                  "field": "expiresAt"
+                },
+                "id": {
+                  "field": "_id"
+                }
+              }
+            }
+          },
+          "ResetAuthorization": {
+            "fields": {
+              "email": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "expiresAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/date@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/objectId@1",
+                  "kind": "scalar"
+                }
+              },
+              "keyHash": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "collection": "reset_authorization",
+              "fields": {
+                "email": {
+                  "field": "email"
+                },
+                "expiresAt": {
+                  "field": "expiresAt"
+                },
+                "id": {
+                  "field": "_id"
+                },
+                "keyHash": {
+                  "field": "keyHash"
+                }
+              }
+            }
+          },
           "User": {
             "fields": {
               "createdAt": {
@@ -92,6 +210,96 @@
       "__unbound__": {
         "entries": {
           "collection": {
+            "password_reset": {
+              "indexes": [
+                {
+                  "keys": [
+                    {
+                      "direction": 1,
+                      "field": "email"
+                    }
+                  ],
+                  "kind": "mongo-index"
+                }
+              ],
+              "kind": "mongo-collection",
+              "validator": {
+                "jsonSchema": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "_id": {
+                      "bsonType": "objectId"
+                    },
+                    "codigo": {
+                      "bsonType": "string"
+                    },
+                    "createdAt": {
+                      "bsonType": "date"
+                    },
+                    "email": {
+                      "bsonType": "string"
+                    },
+                    "expiresAt": {
+                      "bsonType": "date"
+                    }
+                  },
+                  "required": [
+                    "_id",
+                    "codigo",
+                    "createdAt",
+                    "email",
+                    "expiresAt"
+                  ]
+                },
+                "kind": "mongo-validator",
+                "validationAction": "error",
+                "validationLevel": "strict"
+              }
+            },
+            "reset_authorization": {
+              "indexes": [
+                {
+                  "keys": [
+                    {
+                      "direction": 1,
+                      "field": "email"
+                    }
+                  ],
+                  "kind": "mongo-index"
+                }
+              ],
+              "kind": "mongo-collection",
+              "validator": {
+                "jsonSchema": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "_id": {
+                      "bsonType": "objectId"
+                    },
+                    "email": {
+                      "bsonType": "string"
+                    },
+                    "expiresAt": {
+                      "bsonType": "date"
+                    },
+                    "keyHash": {
+                      "bsonType": "string"
+                    }
+                  },
+                  "required": [
+                    "_id",
+                    "email",
+                    "expiresAt",
+                    "keyHash"
+                  ]
+                },
+                "kind": "mongo-validator",
+                "validationAction": "error",
+                "validationLevel": "strict"
+              }
+            },
             "users": {
               "indexes": [
                 {
@@ -160,12 +368,23 @@
         "kind": "mongo-database"
       }
     },
-    "storageHash": "8ab76c39b533389cb46a6233dcf5fafbd270a65c3fc0fb1060588db897041417"
+    "storageHash": "3067e90ec86e0776d9fa51ea1747822c8e2e3642b0fe384f3571bca3b071822d"
   },
   "execution": {
-    "executionHash": "de2b27ed1b7b8cacec9b3446e8352ac560fc4b0d341145ab057e6425733d14ca",
+    "executionHash": "2d730a3f72f1ce7782b64c003d41076b56df4abdd2e25d977406eb2eff94a0c8",
     "mutations": {
       "defaults": [
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "password_reset",
+            "field": "createdAt",
+            "namespace": "__unbound__"
+          }
+        },
         {
           "onCreate": {
             "id": "timestampNow",
