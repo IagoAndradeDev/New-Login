@@ -1,6 +1,6 @@
 import api from "../services/api"
 
-export async function getDisponivel(item, type, model) {
+export async function getDisponivel(item, type, model, senhaOriginal = "") {
   if (!item.trim() || !type.trim()) {
     return model({ status: "", text: "" })
   }
@@ -19,6 +19,15 @@ export async function getDisponivel(item, type, model) {
     return model({
       status: senhaValida ? "Disponivel" : "Não Disponivel",
       text: senhaValida ? "" : `Sua senha está fraca!\n${requisitos.join("\n")}`
+    })
+  }
+
+  if (type === "senha-repetida") {
+    const senhaIgual = item === senhaOriginal
+
+    return model({
+      status: senhaIgual ? "Disponivel" : "Não Disponivel",
+      text: senhaIgual ? "" : "As senhas não coincidem."
     })
   }
 

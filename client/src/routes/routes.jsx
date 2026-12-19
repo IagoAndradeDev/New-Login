@@ -1,18 +1,26 @@
-import {createBrowserRouter} from "react-router"
+import { createBrowserRouter } from "react-router"
 import Cadastro from "../pages/Cadastro/index.jsx"
 import Login from "../pages/Login/index.jsx"
-
+import Redefinir from "../pages/Redefinir/index.jsx"
+import Senha from "../pages/Senha/index.jsx"
 
 const router = createBrowserRouter([
-    {
-        path: '/cadastro',
-        element: <Cadastro />
-    },
-    {
-        path: '/login',
-        element: <Login />
-    }
+  {
+    path: "/cadastro",
+    element: <Cadastro />
+  },
+  {
+    path: "/login",
+    element: <Login />
+  },
+  {
+    path: "/redefinir",
+    element: <Redefinir />
+  },
+  {
+    path: "/nova-senha/:key",
+    element: <Senha />
+  }
 ])
-
 
 export default router

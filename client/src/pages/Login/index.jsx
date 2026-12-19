@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useLocation } from "react-router"
+import { Link, useLocation, useNavigate } from "react-router"
 import { Button } from "../../components/Button"
 import { Input } from "../../components/Input"
 import api from "../../services/api"
@@ -7,6 +7,7 @@ import api from "../../services/api"
 function Login() {
   const location = useLocation()
   const [usuario, setUsuario] = useState(location.state?.usuario || "")
+  const navigate = useNavigate()
 
   async function acessarUsuario() {
     const inputUsuario = document.querySelector("#Usuario").value
@@ -54,6 +55,7 @@ function Login() {
           <Button type="submit" onClick={acessarUsuario}>
             Confirmar
           </Button>
+          <Link to="/redefinir">Recuperar conta!</Link>
         </div>
       </div>
     </div>
