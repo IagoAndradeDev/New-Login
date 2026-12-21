@@ -1,7 +1,9 @@
 import { useState } from "react"
 import { useNavigate, useParams } from "react-router"
+import Backgraund from "../../components/Backgraund"
 import { Button } from "../../components/Button"
 import { Input } from "../../components/Input"
+import Titulo from "../../components/Titulo"
 import api from "../../services/api"
 import { getDisponivel } from "../../utils/getDisponivel"
 
@@ -32,8 +34,8 @@ function Senha() {
 
   return (
     <div className="w-screen h-screen flex justify-center items-center">
-      <div className="p-10 flex flex-col bg-[#eee]">
-        <h1>Recupere sua senha!</h1>
+      <Backgraund>
+        <Titulo>Recupere sua senha!</Titulo>
         <div className="flex flex-col gap-2">
           <Input
             type="password"
@@ -71,7 +73,7 @@ function Senha() {
             Trocar senha
           </Button>
         </div>
-      </div>
+      </Backgraund>
     </div>
   )
 }

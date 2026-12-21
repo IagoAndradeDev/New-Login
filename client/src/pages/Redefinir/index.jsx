@@ -1,11 +1,13 @@
 import { useState } from "react"
 import { useNavigate } from "react-router"
+import Backgraund from "../../components/Backgraund"
 import { Button } from "../../components/Button"
 import { Input } from "../../components/Input"
+import Titulo from "../../components/Titulo"
 import api from "../../services/api"
 
 function Redefinir() {
-  const [emailTema, setEmailTema] = useState({ status: false, text: "" })
+  const [emailTema, setEmailTema] = useState({ status: true, text: "" })
   const [codigoTema, setCodigoTema] = useState({ status: true, text: "" })
 
   const navigate = useNavigate()
@@ -52,10 +54,17 @@ function Redefinir() {
 
   return (
     <div className="w-screen h-screen flex justify-center items-center">
-      <div className="p-10 flex flex-col bg-[#eee]">
-        <h1>Recupere sua senha!</h1>
+      <Backgraund>
+        <Titulo>Recupere sua senha!</Titulo>
         <div className="flex flex-col gap-2">
-          <Input type="email" id="Email" placeholder="Email" model="Email" required></Input>
+          <Input
+            type="email"
+            id="Email"
+            placeholder="Email"
+            model="Email"
+            required
+            onChange={() => setEmailTema(false)}
+          ></Input>
           <Input
             type="text"
             id="Codigo"
@@ -70,8 +79,11 @@ function Redefinir() {
           <Button type="submit" onClick={verificarCodigo} disabled={codigoTema.status}>
             Verificar código
           </Button>
+          <Button type="button" onClick={() => navigate("/login")}>
+            Voltar
+          </Button>
         </div>
-      </div>
+      </Backgraund>
     </div>
   )
 }

@@ -1,7 +1,9 @@
 import { useState } from "react"
-import { useNavigate } from "react-router"
+import { Link, useNavigate } from "react-router"
+import Backgraund from "../../components/Backgraund"
 import { Button } from "../../components/Button"
 import { Input } from "../../components/Input"
+import Titulo from "../../components/Titulo"
 import api from "../../services/api"
 import { getDisponivel } from "../../utils/getDisponivel"
 
@@ -41,8 +43,8 @@ function Cadastro() {
 
   return (
     <div className="w-screen h-screen flex justify-center items-center">
-      <div className="p-10 flex flex-col bg-[#eee]">
-        <h1>Faça seu cadastro!</h1>
+      <Backgraund>
+        <Titulo>Faça seu cadastro!</Titulo>
         <div className="flex flex-col gap-2">
           <Input
             type="text"
@@ -86,8 +88,16 @@ function Cadastro() {
           >
             Cadastrar
           </Button>
+          <div className="flex justify-end mt-2">
+            <Link
+              to="/login"
+              className="text-sm font-semibold text-gray-500 hover:text-blue-600 hover:underline transition-all duration-200 cursor-pointer"
+            >
+              Acessar minha conta
+            </Link>
+          </div>
         </div>
-      </div>
+      </Backgraund>
     </div>
   )
 }

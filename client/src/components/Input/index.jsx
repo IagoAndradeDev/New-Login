@@ -1,6 +1,10 @@
 import { Eye, EyeOff } from "lucide-react"
 import { useState } from "react"
 
+import { FaUser } from "react-icons/fa"
+import { MdOutlineMail } from "react-icons/md"
+import { RiLockPasswordFill } from "react-icons/ri"
+
 export function Input(props) {
   const [mostrarSenha, setMostrarSenha] = useState(false)
 
@@ -8,12 +12,18 @@ export function Input(props) {
 
   return (
     <div className="relative">
+      <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">
+        {props.type === "text" && <FaUser size={15} />}
+        {props.type === "email" && <MdOutlineMail size={15} />}
+        {props.type === "password" && <RiLockPasswordFill size={15} />}
+      </div>
+
       <input
         {...props}
         type={tipoInput}
-        className={`w-full h-12 pl-5 ${
-          props.type === "password" ? "pr-12" : ""
-        } rounded-lg text-sm ${
+        className={`w-full h-10 pl-11 ${
+          props.type === "password" ? "pr-12" : "pr-4"
+        } text-sm rounded-lg ${
           props.tema === "Disponivel"
             ? "border-green-500"
             : props.tema === "Não Disponivel"

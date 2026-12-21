@@ -1,7 +1,9 @@
 import { useState } from "react"
 import { Link, useLocation, useNavigate } from "react-router"
+import Backgraund from "../../components/Backgraund"
 import { Button } from "../../components/Button"
 import { Input } from "../../components/Input"
+import Titulo from "../../components/Titulo"
 import api from "../../services/api"
 
 function Login() {
@@ -32,8 +34,8 @@ function Login() {
 
   return (
     <div className="w-screen h-screen flex justify-center items-center">
-      <div className="p-10 flex flex-col bg-[#eee]">
-        <h1>Faça seu login!</h1>
+      <Backgraund>
+        <Titulo>Faça seu login!</Titulo>
         <div className="flex flex-col gap-2">
           <Input
             type="text"
@@ -55,9 +57,19 @@ function Login() {
           <Button type="submit" onClick={acessarUsuario}>
             Confirmar
           </Button>
-          <Link to="/redefinir">Recuperar conta!</Link>
+          <Button type="button" onClick={() => navigate("/cadastro")}>
+            Voltar
+          </Button>
+          <div className="flex justify-end mt-2">
+            <Link
+              to="/redefinir"
+              className="text-sm font-semibold text-gray-500 hover:text-blue-600 hover:underline transition-all duration-200 cursor-pointer"
+            >
+              Esqueceu sua senha?
+            </Link>
+          </div>
         </div>
-      </div>
+      </Backgraund>
     </div>
   )
 }
