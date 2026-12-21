@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "node --env-file=.env --watch src/index.js",
-    "start": "node --env-file=.env src/index.js",
+    "start": "node src/index.js",
     "contract:emit": "prisma contract emit",
     "db:init": "prisma db init",
     "db:sign": "prisma db sign",
