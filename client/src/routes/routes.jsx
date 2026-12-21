@@ -5,6 +5,10 @@ import Redefinir from "../pages/Redefinir/index.jsx"
 import Senha from "../pages/Senha/index.jsx"
 
 const router = createBrowserRouter([
+      {
+      path: "/",
+      element: <Navigate to="/login" replace />
+    },
   {
     path: "/cadastro",
     element: <Cadastro />
