@@ -2,6 +2,7 @@ import { createHash, randomBytes, randomInt } from "node:crypto"
 import bcrypt from "bcrypt"
 import cors from "cors"
 import express from "express"
+import nodemailer from "nodemailer"
 import { db } from "./prisma/db.js"
 
 const DATA = db.orm.users
@@ -11,6 +12,14 @@ app.use(cors())
 app.use(express.json())
 
 const port = process.env.PORT ?? 5173
+
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS
+  }
+})
 
 app.listen(port, () => {
   console.log(`Servidor iniciado! http://localhost:${port}`)
@@ -184,6 +193,18 @@ app.post("/redefinir", async (req, res) => {
     const codigoHash = createHash("sha256").update(codigoGerado).digest("hex")
 
     console.log("Código gerado:", codigoGerado)
+
+    await transporter.sendMail({
+      from: `"Meu Sistema" <${process.env.EMAIL_USER}>`,
+      to: email,
+      subject: "Código de recuperação de senha",
+      html: `
+    <h2>Recuperação de senha</h2>
+    <p>Seu código de verificação é:</p>
+    <h1>${codigoGerado}</h1>
+    <p>Não compartilhe esse código com ninguém.</p>
+  `
+    })
 
     await db.orm.password_reset.create({
       email: emailFormatado,
