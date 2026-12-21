@@ -20,6 +20,9 @@ const router = createBrowserRouter([
   {
     path: "/nova-senha/:key",
     element: <Senha />
+  },
+  {
+    basename: "/New-Login"
   }
 ])
 
