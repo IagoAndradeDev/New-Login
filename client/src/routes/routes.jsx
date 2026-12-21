@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router"
+import { createBrowserRouter, Navigate } from "react-router"
 import Cadastro from "../pages/Cadastro/index.jsx"
 import Login from "../pages/Login/index.jsx"
 import Redefinir from "../pages/Redefinir/index.jsx"
